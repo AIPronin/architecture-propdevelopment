@@ -1,0 +1,54 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title "PropDevelopment. Диаграмма контекста"
+
+Person(user, "Клиент")
+Person(owner, "Собственник")
+Person(manager, "Менеджер")
+Person(accountant, "Бухгалтер")
+Person(ba, "Бизнес-аналитик")
+Person(bi_analitic, "Аналитик BI")
+
+
+System_Boundary(pd, "PropDevelopment") {
+    System(clientServices, "Группа сервисов для клиентов", "Набор сервисов для продаж недвижимости")
+    System(ownerServices, "Группа сервисов для собственников", "Набор сервисов для собственников жилья")
+    System(authSystem, "Сервис аутентификации", "Сервис аутентификации пользователей")
+    System(biSystem, "Система управления данными", "Отвечает за сбор и хранение данных компании")
+    System(accSystem, "Система бухгалтерского учета")
+    System(ad, "Active Directory", "Служба каталогов, которая обслуживает финансовые сервисы")
+}
+
+System_Ext(zhkh_services, "Поставщик ресурсов ЖКХ")
+System_Ext(gos, "Государственные регистрационные органы")
+System_Ext(payment, "Платёжная система")
+System_Ext(smart_home, "Партнерская система 'Умный дом'", "Предоставляет функций интеллектуальный домофон и интеллектуальный шлагбаум")
+
+Rel(user, clientServices, "Подбор и покупка жилья", "Веб-интерфейс")
+Rel(owner, ownerServices, "Работа с сервисами ЖКХ и сервисами 'Умный дом'", "Mobile app")
+Rel(clientServices, authSystem, "Аутентификация покупателей в системе", "REST")
+Rel(ownerServices, authSystem, "Аутентификация собственников в системе", "REST")
+
+Rel(accountant, accSystem, "Работа в системе бухгалтерского учета")
+Rel(bi_analitic, biSystem, "Работа в системе управления данными")
+Rel(ba, pd, "Работа с клиентами и объектами недвижимости")
+Rel(manager, pd, "Управление процессами и администрирование системы")
+
+Rel(clientServices, gos, "Работа гос. органами", "СМЭВ")
+Rel(ownerServices, zhkh_services, "Работа с сервисами ЖКХ и сервисами 'Умный дом'")
+Rel(ownerServices, smart_home, "Работа с системой 'Умный дом'")
+Rel(ownerServices, payment, "Работа с платежной системой")
+
+Rel(ownerServices, biSystem, "Передача данных")
+Rel(clientServices, biSystem, "Передача данных")
+
+
+Rel(clientServices, ad, "Аутентификация сотрудников")
+Rel(ownerServices, ad, "Аутентификация сотрудников")
+Rel(biSystem, ad, "Аутентификация сотрудников")
+
+
+SHOW_LEGEND()
+
+@enduml
